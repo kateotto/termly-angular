@@ -1,48 +1,52 @@
-<nav class="flex items-center justify-between px-6 py-4 bg-violet-700" aria-label="Główna nawigacja">
-    <a routerLink="/" class="text-xl font-bold text-white">Termly</a>
-    <div class="flex items-center gap-4">
-<a routerLink="/partners"
-routerLinkActive="text-white"
-class="text-lg text-violet-200 hover:text-white"
+<nav
+  class="flex items-center justify-between px-6 py-4 bg-violet-700"
+  aria-label="Główna nawigacja"
 >
-  Partnerzy
-</a>
-
-@if (isLoggedIn()) {
-    @if (user()?.role === 'client') {
-       <a           routerLink="/account"
-       routerLinkActive="text-white"
-       class="text-lg text-violet-200 hover:text-white"
-     >
-     Moje konto
+  <a routerLink="/" class="text-xl font-bold text-white">Termly</a>
+  <div class="flex items-center gap-4">
+    <a
+      routerLink="/partners"
+      routerLinkActive="text-white"
+      class="text-lg text-violet-200 hover:text-white"
+    >
+      Partnerzy
     </a>
-    }
 
-    @if (user()?.role === 'partner') {
-        <a           routerLink="/dashboard/bookings"
-        routerLinkActive="text-white"
+    @if (isLoggedIn()) {
+      @if (user()?.role === 'client') {
+        <a
+          routerLink="/account"
+          routerLinkActive="text-white"
+          class="text-lg text-violet-200 hover:text-white"
+        >
+          Moje konto
+        </a>
+      }
+
+      @if (user()?.role === 'partner') {
+        <a
+          routerLink="/dashboard/bookings"
+          routerLinkActive="text-white"
+          class="text-lg text-violet-200 hover:text-white"
+        >
+          Panel partnera
+        </a>
+      }
+      <button
+        type="button"
+        (click)="authService.logout()"
         class="text-lg text-violet-200 hover:text-white"
       >
-        Panel partnera
+        Wyloguj
+      </button>
+    } @else {
+      <a routerLink="/login" class="text-lg text-violet-200 hover:text-white"> Zaloguj się </a>
+      <a
+        routerLink="/register"
+        class="px-4 py-2 text-lg bg-white text-black rounded-lg hover:bg-violet-100"
+      >
+        Zarejestruj się
       </a>
     }
-    <button
-    type="button"
-    (click)="authService.logout()"
-    class="text-lg text-violet-200 hover:text-white"
-  >
-    Wyloguj
-  </button>
-}  @else {
-    <a routerLink="/login" class="text-lg text-violet-200 hover:text-white">
-      Zaloguj się
-    </a>
-    <a
-      routerLink="/register"
-      class="px-4 py-2 text-lg bg-white text-black rounded-lg hover:bg-violet-100"
-    >
-      Zarejestruj się
-    </a>
-  }
-    </div>
+  </div>
 </nav>

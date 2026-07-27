@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { AuthService } from '../../../core/services/auth';
-import { RouterLink } from "@angular/router";
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
@@ -9,9 +9,8 @@ import { RouterLink } from "@angular/router";
   styleUrl: './navbar.css',
 })
 export class Navbar {
-  authService = inject(AuthService)
+  authService = inject(AuthService);
   isLoggedIn = this.authService.isLoggedIn;
 
   user = this.authService.user;
-
 }

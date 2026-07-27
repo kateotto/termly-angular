@@ -1,27 +1,27 @@
 @if (isOpen()) {
+  <div
+    class="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+    (click)="onBackdropClick()"
+  >
     <div
-      class="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
-      (click)="onBackdropClick()"
+      class="bg-white rounded-xl shadow-lg p-6 max-w-md w-full mx-4"
+      (click)="onContentClick($event)"
     >
-      <div
-        class="bg-white rounded-xl shadow-lg p-6 max-w-md w-full mx-4"
-        (click)="onContentClick($event)"
-      >
-        <div class="flex items-center justify-between mb-4">
-          @if (title()) {
-            <h2 class="text-lg font-semibold text-gray-900">{{ title() }}</h2>
-          }
-          <button
-            type="button"
-            (click)="closed.emit()"
-            class="text-gray-400 hover:text-gray-600"
-            aria-label="Zamknij"
-          >
-            ✕
-          </button>
-        </div>
-  
-        <ng-content />
+      <div class="flex items-center justify-between mb-4">
+        @if (title()) {
+          <h2 class="text-lg font-semibold text-gray-900">{{ title() }}</h2>
+        }
+        <button
+          type="button"
+          (click)="closed.emit()"
+          class="text-gray-400 hover:text-gray-600"
+          aria-label="Zamknij"
+        >
+          ✕
+        </button>
       </div>
+
+      <ng-content />
     </div>
-  }
+  </div>
+}

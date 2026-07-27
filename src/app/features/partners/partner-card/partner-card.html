@@ -1,1 +1,25 @@
-<p>partner-card works!</p>
+<app-card>
+  <img
+    [src]="partner().imageUrl"
+    [alt]="partner().name"
+    class="w-full h-40 object-cover rounded-lg mb-4"
+  />
+
+  <div class="flex items-center justify-between mb-1">
+    <h3 class="text-lg font-semibold text-gray-900">{{ partner().name }}</h3>
+    <span class="text-sm text-gray-500"
+      >⭐ {{ partner().rating }} ({{ partner().reviewsCount }})</span
+    >
+  </div>
+
+  <p class="text-sm text-gray-500 mb-1">{{ partner().category }}</p>
+  <p class="text-sm text-gray-600 mb-4">{{ partner().description }}</p>
+  <p class="text-xs text-gray-400 mb-4">{{ partner().address }}</p>
+
+  <a
+    [routerLink]="['/partners', partner().id]"
+    class="block text-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+  >
+    Zobacz szczegóły
+  </a>
+</app-card>

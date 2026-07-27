@@ -8,6 +8,6 @@ export class AuthService {
   user = this.currentUser.asReadonly();
 
   logout(): void {
-    this.currentUser.set(null)
+    this.currentUser.set(null);
   }
 }
