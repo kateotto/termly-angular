@@ -1,1 +1,24 @@
-<p>login works!</p>
+<div class="max-w-sm mx-auto px-6 py-12">
+  <h1 class="text-2xl font-bold text-gray-900 mb-6">Zaloguj się</h1>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+    <app-input label="Email" type="email" formControlName="email" />
+
+    @if (form.get('email')?.touched && form.get('email')?.invalid) {
+      <p class="text-sm text-red-600 -mt-3">Podaj poprawny adres email</p>
+    }
+
+    <app-input label="Hasło" type="password" formControlName="password" />
+
+    @if (form.get('password')?.touched && form.get('password')?.invalid) {
+      <p class="text-sm text-red-600 -mt-3">Hasło musi mieć min. 6 znaków</p>
+    }
+
+    <app-button type="submit" variant="primary">Zaloguj się</app-button>
+  </form>
+
+  <p class="text-sm text-gray-500 mt-4 text-center">
+    Nie masz konta?
+    <a routerLink="/register" class="text-blue-600 hover:underline">Zarejestruj się</a>
+  </p>
+</div>

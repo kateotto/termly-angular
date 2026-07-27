@@ -10,4 +10,8 @@ export class AuthService {
   logout(): void {
     this.currentUser.set(null);
   }
+
+  loginAsMock(role: 'client' | 'partner'): void {
+    this.currentUser.set({ id: '1', role });
+  }
 }

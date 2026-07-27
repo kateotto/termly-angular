@@ -1,1 +1,25 @@
-<p>partner-detail works!</p>
+@if (partner(); as p) {
+  <div class="max-w-3xl mx-auto px-6 py-8">
+    <img [src]="p.imageUrl" [alt]="p.name" class="w-full h-64 object-cover rounded-xl mb-6" />
+
+    <div class="flex items-center justify-between mb-2">
+      <h1 class="text-2xl font-bold text-gray-900">{{ p.name }}</h1>
+      <span class="text-sm text-gray-500">⭐ {{ p.rating }} ({{ p.reviewsCount }} opinii)</span>
+    </div>
+
+    <p class="text-sm text-gray-500 mb-4">{{ p.category }}</p>
+    <p class="text-gray-700 mb-4">{{ p.description }}</p>
+    <p class="text-sm text-gray-400 mb-8">{{ p.address }}</p>
+
+    <a
+      [routerLink]="['/partners', p.id, 'reservation']"
+      class="block text-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium"
+    >
+      Zarezerwuj termin
+    </a>
+  </div>
+} @else {
+  <div class="max-w-3xl mx-auto px-6 py-8">
+    <p class="text-gray-500">Nie znaleziono partnera.</p>
+  </div>
+}

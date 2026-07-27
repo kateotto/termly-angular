@@ -12,6 +12,7 @@ export class Button {
   variant = input<ButtonVariant>('primary');
   type = input<'button' | 'submit'>('button');
   disabled = input<boolean>(false);
+  class = input<string>('', { alias: 'class' });
 
   clicked = output<MouseEvent>();
 
@@ -26,6 +27,6 @@ export class Button {
   };
 
   classes(): string {
-    return `${this.base} ${this.variantClasses[this.variant()]}`;
+    return `${this.base} ${this.variantClasses[this.variant()]} ${this.class()}`.trim();
   }
 }

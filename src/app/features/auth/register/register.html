@@ -1,1 +1,49 @@
-<p>register works!</p>
+<div class="max-w-sm mx-auto px-6 py-12">
+  <h1 class="text-2xl font-bold text-gray-900 mb-6">Zarejestruj się</h1>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+    <app-input label="Imię" formControlName="name" />
+    @if (form.get('name')?.touched && form.get('name')?.hasError('required')) {
+      <p class="text-sm text-red-600 -mt-3">Imię jest wymagane</p>
+    }
+
+    <app-input label="Email" type="email" formControlName="email" />
+    @if (form.get('email')?.touched && form.get('email')?.hasError('required')) {
+      <p class="text-sm text-red-600 -mt-3">Email jest wymagany</p>
+    }
+    @if (form.get('email')?.touched && form.get('email')?.hasError('email')) {
+      <p class="text-sm text-red-600 -mt-3">Podaj poprawny adres email</p>
+    }
+
+    <app-input label="Hasło" type="password" formControlName="password" />
+    @if (form.get('password')?.touched && form.get('password')?.hasError('required')) {
+      <p class="text-sm text-red-600 -mt-3">Hasło jest wymagane</p>
+    }
+    @if (form.get('password')?.touched && form.get('password')?.hasError('minlength')) {
+      <p class="text-sm text-red-600 -mt-3">Hasło musi mieć min. 6 znaków</p>
+    }
+
+    <app-input label="Powtórz hasło" type="password" formControlName="confirmPassword" />
+    @if (
+      form.get('confirmPassword')?.touched && form.get('confirmPassword')?.hasError('required')
+    ) {
+      <p class="text-sm text-red-600 -mt-3">Powtórzenie hasła jest wymagane</p>
+    }
+    @if (
+      form.errors?.['passwordMismatch'] &&
+      form.get('confirmPassword')?.touched &&
+      !form.get('confirmPassword')?.hasError('required')
+    ) {
+      <p class="text-sm text-red-600 -mt-3">Hasła nie są identyczne</p>
+    }
+
+    <app-button type="submit" variant="primary" class="text-sm text-gray-500 mt-4 text-center"
+      >Zarejestruj się</app-button
+    >
+  </form>
+
+  <p>
+    Masz już konto?
+    <a routerLink="/login" class="text-blue-600 hover:underline">Zaloguj się</a>
+  </p>
+</div>
